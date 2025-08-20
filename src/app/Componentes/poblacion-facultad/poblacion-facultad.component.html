@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Población - Universidad Central</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary-color: #004d99;
+        --secondary-color: #f0f4f8;
+        --accent-color: #ffb347;
+        --text-color: #333;
+        --shadow-color: rgba(0,0,0,0.1);
+        --transition-speed: 0.35s;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        background: linear-gradient(135deg, #f0f4f8 0%, #e6edf4 100%);
+        color: var(--text-color);
+        padding: 40px 20px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px var(--shadow-color);
+        padding: 50px 40px;
+        text-align: center;
+        transition: transform var(--transition-speed);
+    }
+
+    .container:hover {
+        transform: translateY(-3px);
+    }
+
+    h1 {
+        font-size: 3em;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+    h1::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+        border-radius: 3px;
+        left: 0;
+        bottom: 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .stat-item {
+        background: linear-gradient(145deg, #ffffff, #f7f9fc);
+        border-radius: 15px;
+        padding: 30px 25px;
+        box-shadow: 0 8px 25px var(--shadow-color);
+        text-align: left;
+        transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    }
+
+    .stat-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .stat-item h2 {
+        font-size: 1.6em;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .stat-item h2 svg {
+        margin-right: 12px;
+        stroke-width: 2.5;
+        color: var(--accent-color);
+    }
+
+    .stat-item p {
+        font-size: 1.1em;
+        line-height: 1.6;
+        color: #555;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    ul li {
+        background: #f5f7fa;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 500;
+        transition: all var(--transition-speed);
+    }
+
+    ul li:hover {
+        background: #e6eefc;
+        transform: translateX(5px);
+    }
+
+    .career-count {
+        background: var(--primary-color);
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95em;
+    }
+
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2.2em;
+        }
+        .stat-item h2 {
+            font-size: 1.4em;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Población de la Facultad y Carreras</h1>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                Población Total
+            </h2>
+            <p>La facultad cuenta con un total de <strong>12,500 estudiantes</strong> matriculados en el año académico actual.</p>
+        </div>
+
+        <div class="stat-item">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                Carreras Ofertadas
+            </h2>
+            <p>Se ofrecen un total de <strong>8 carreras universitarias</strong> con distintos enfoques académicos.</p>
+        </div>
+
+        <div class="stat-item full-width">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                Detalle por Carrera
+            </h2>
+            <ul>
+                <li><span>Ingeniería en Sistemas</span><span class="career-count">2,100</span></li>
+                <li><span>Medicina</span><span class="career-count">2,800</span></li>
+                <li><span>Derecho</span><span class="career-count">1,900</span></li>
+                <li><span>Arquitectura</span><span class="career-count">1,500</span></li>
+                <li><span>Administración de Empresas</span><span class="career-count">1,700</span></li>
+                <li><span>Psicología</span><span class="career-count">1,100</span></li>
+                <li><span>Comunicación Social</span><span class="career-count">800</span></li>
+                <li><span>Economía</span><span class="career-count">600</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

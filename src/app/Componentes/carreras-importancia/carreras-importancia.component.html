@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreras e Importancia - Universidad Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0052cc;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ffc107;
+            --text-color: #333;
+            --heading-color: #00264d;
+            --font-family: 'Montserrat', sans-serif;
+            --transition-speed: 0.3s;
+        }
+
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0052cc, #003366);
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        main {
+            background-color: #fff;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: -60px; /* efecto flotante sobre header */
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            color: var(--heading-color);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 12px;
+            font-weight: 600;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        section h3 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        ul li {
+            background: #fdfdfd;
+            border-left: 6px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        ul li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #0052cc, #003366);
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            section h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Carreras e Importancia</h1>
+            <p>Universidad Central</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <section>
+                <h2>Explora Nuestras Carreras</h2>
+                <p>La Universidad Central ofrece una amplia gama de <strong>carreras</strong> diseñadas para formar profesionales líderes y competentes en diversas áreas del conocimiento. Nuestra oferta académica está en constante actualización para responder a las demandas del mercado laboral y los desafíos globales.</p>
+                <p>A continuación, algunas de las áreas principales:</p>
+                <ul>
+                    <li>
+                        <h3>Facultad de Ciencias de la Salud 🩺</h3>
+                        <p>Formamos profesionales comprometidos con el bienestar y la salud de la comunidad.</p>
+                    </li>
+                    <li>
+                        <h3>Facultad de Ciencias Administrativas y Económicas 📊</h3>
+                        <p>Preparamos líderes empresariales y financieros con visión estratégica.</p>
+                    </li>
+                    <li>
+                        <h3>Facultad de Ingenierías y Ciencias Aplicadas ⚙️</h3>
+                        <p>Impulsamos la innovación y el desarrollo tecnológico a través de la ingeniería.</p>
+                    </li>
+                    <li>
+                        <h3>Facultad de Jurisprudencia, Ciencias Políticas y Sociales ⚖️</h3>
+                        <p>Educamos en el derecho, la política y las ciencias sociales para una sociedad justa.</p>
+                    </li>
+                    <li>
+                        <h3>Facultad de Filosofía, Letras y Ciencias de la Educación 📚</h3>
+                        <p>Cultivamos el pensamiento crítico, la cultura y la excelencia educativa.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>La Importancia de Elegir Tu Carrera 💡</h2>
+                <p>Elegir una <strong>carrera universitaria</strong> es una de las decisiones más significativas en la vida de una persona. Esta elección no solo define tu futuro profesional, sino que también influye en tu desarrollo personal y en tu contribución a la sociedad.</p>
+                <p>En la Universidad Central, entendemos que la <strong>importancia</strong> de esta decisión radica en:</p>
+                <ul>
+                    <li>
+                        <h3>Desarrollo Profesional y Personal ✨</h3>
+                        <p>Una carrera te brinda los conocimientos y habilidades necesarios para crecer tanto en tu ámbito laboral como en tu vida personal.</p>
+                    </li>
+                    <li>
+                        <h3>Impacto Social y Contribución 🌍</h3>
+                        <p>Los profesionales formados en nuestra universidad tienen la capacidad de generar un impacto positivo en sus comunidades y en el país.</p>
+                    </li>
+                    <li>
+                        <h3>Oportunidades Futuras y Crecimiento 📈</h3>
+                        <p>Una buena formación académica abre puertas a nuevas oportunidades y a un crecimiento constante en un mundo en evolución.</p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Universidad Central. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

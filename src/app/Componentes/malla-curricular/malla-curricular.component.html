@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mallas Curriculares – Universidad Central del Ecuador</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --accent-light: #fbbf24;
+    --success: #16a34a;
+    --warning: #d97706;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --border-light: #f1f5f9;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-light: #1e293b;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 2rem;
+  }
+
+  /* Header elegante */
+  header {
+    background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 0;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.25rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .brand-text small {
+    opacity: 0.9;
+    font-size: 0.875rem;
+  }
+
+  .tools {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .tools select, .tools button {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .tools select {
+    min-width: 280px;
+  }
+
+  .tools select:hover, .tools button:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .tools select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  }
+
+  .tools button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  /* Contenido principal */
+  main {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+  }
+
+  .intro {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .badge {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro p {
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Grid de planes de estudio */
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .plan {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+
+  .plan:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .plan-header {
+    background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+    padding: 1.5rem;
+    color: white;
+  }
+
+  .plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .plan-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 0.5rem 0.875rem;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  /* Acordeón de semestres */
+  details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: var(--card);
+    transition: var(--transition);
+  }
+
+  details:hover {
+    border-color: var(--primary-light);
+  }
+
+  details[open] {
+    box-shadow: var(--shadow);
+  }
+  .titulo{
+    text-align: center;
+    color: black;
+    padding: 25px;
+    font-size: 45px;
+    background-color: lightblue;
+  }
+
+  summary {
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text);
+    transition: var(--transition);
+  }
+
+  summary:hover {
+    background: var(--border-light);
+  }
+
+  .sum-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .sum-credits {
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 0.875rem;
+  }
+
+  .caret {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+  }
+
+  details[open] .caret {
+    transform: rotate(180deg);
+  }
+
+  /* Tablas */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .tbl th, .tbl td {
+    padding: 1rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tbl thead th {
+    background: var(--border-light);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tbl tbody tr {
+    transition: var(--transition);
+  }
+
+  .tbl tbody tr:hover {
+    background: var(--border-light);
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .total {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+  }
+
+  .total .card {
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--success);
+    border: 1px dashed rgba(22, 163, 74, 0.4);
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .warn {
+    background: rgba(245, 158, 11, 0.1) !important;
+    color: var(--warning) !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+  }
+
+  .note {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Galería */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+
+  .gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow);
+  }
+
+  /* Footer */
+  footer {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding: 0 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem;
+    }
+    
+    .tools {
+      width: 100%;
+    }
+    
+    .tools select {
+      width: 100%;
+      min-width: auto;
+    }
+    
+    .plan-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tbl {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    
+    .meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Utilidades */
+  .hide-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media print {
+    header, .hide-print {
+      display: none !important;
+    }
+    
+    body {
+      background: #fff;
+    }
+    
+    .plan {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+    <h2 class="titulo">
+        MALLAS CURRICULARES DE LA UCE
+    </h2>
+<header>
+
+    
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-logo">UCE</div>
+      <div class="brand-text">
+        <h1>Mallas Curriculares</h1>
+        <small>Universidad Central del Ecuador</small>
+      </div>
+    </div>
+    <div class="tools">
+      <select id="selector-carrera" aria-label="Seleccionar carrera">
+        <option value="pedagogia" selected>Pedagogía de la Actividad Física y Deporte</option>
+        <option value="entrenamiento">Entrenamiento Deportivo</option>
+        <option value="otro">Otra Carrera (personaliza)</option>
+      </select>
+      <button class="hide-print" onclick="window.print()" title="Imprimir">
+        <i class="fas fa-print"></i> <span>Imprimir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <span class="badge">Resumen</span>
+      <p>Explora la estructura por semestres, créditos, horas y prerrequisitos. Esta plantilla es editable para adaptar la malla oficial de tu carrera en la UCE.</p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <!-- PLAN: Pedagogía de la Actividad Física y Deporte -->
+    <article class="plan" data-plan="pedagogia">
+      <div class="plan-header">
+        <div class="plan-head">
+          <h2 class="plan-title">Pedagogía de la Actividad Física y Deporte</h2>
+          <div class="meta">
+            <span class="chip">Duración: 8 semestres</span>
+            <span class="chip">Modalidad: Presencial</span>
+            <span class="chip">Título: Licenciatura</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Semestre 1 -->
+        <details open>
+          <summary>
+            <span>Semestre 1</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="s1">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="s1">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Fundamentos de Educación Física</td>
+                  <td class="right" data-cred>5</td>
+                  <td class="right">80</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Anatomía Funcional</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Psicología del Desarrollo</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Metodología de la Investigación I</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card" data-total="s1">Total créditos: 0</div></div>
+          </div>
+        </details>
+
+        <!-- Semestre 2 -->
+        <details>
+          <summary>
+            <span>Semestre 2</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="s2">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="s2">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Didáctica General</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Fisiología del Ejercicio</td>
+                  <td class="right" data-cred>5</td>
+                  <td class="right">80</td>
+                  <td>Anatomía Funcional</td>
+                </tr>
+                <tr>
+                  <td>Expresión y Motricidad</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Metodología de la Investigación II</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>Metodología I</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card" data-total="s2">Total créditos: 0</div></div>
+          </div>
+        </details>
+
+        <!-- Semestre 3 -->
+        <details>
+          <summary>
+            <span>Semestre 3</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="s3">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="s3">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Deportes Individuales I</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Educación Física Adaptada</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>Psicología del Desarrollo</td>
+                </tr>
+                <tr>
+                  <td>Biomecánica del Movimiento</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>Anatomía Funcional</td>
+                </tr>
+                <tr>
+                  <td>Planificación Deportiva</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card" data-total="s3">Total créditos: 0</div></div>
+          </div>
+        </details>
+
+        <div class="note">
+          <i class="fas fa-lightbulb"></i> Reemplaza o agrega asignaturas según la malla oficial. Los totales se recalculan automáticamente.
+        </div>
+
+        <div class="gallery" aria-label="Imágenes de la carrera">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Estudiantes de educación física">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzXX_ylqVUkTuac1eRd4asSVdVw1oZUjwx0A&s" alt="Instalaciones deportivas">
+          <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Deportes en equipo">
+        </div>
+      </div>
+    </article>
+
+    <!-- PLAN: Entrenamiento Deportivo -->
+    <article class="plan" data-plan="entrenamiento" hidden>
+      <div class="plan-header">
+        <div class="plan-head">
+          <h2 class="plan-title">Entrenamiento Deportivo</h2>
+          <div class="meta">
+            <span class="chip">Duración: 8 semestres</span>
+            <span class="chip">Modalidad: Presencial</span>
+            <span class="chip">Título: Licenciatura</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <!-- Semestre 1 -->
+        <details open>
+          <summary>
+            <span>Semestre 1</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="t1">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="t1">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Teoría del Entrenamiento I</td>
+                  <td class="right" data-cred>5</td>
+                  <td class="right">80</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Biomecánica</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Nutrición Deportiva</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card" data-total="t1">Total créditos: 0</div></div>
+          </div>
+        </details>
+
+        <!-- Semestre 2 -->
+        <details>
+          <summary>
+            <span>Semestre 2</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="t2">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="t2">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Teoría del Entrenamiento II</td>
+                  <td class="right" data-cred>5</td>
+                  <td class="right">80</td>
+                  <td>Teoría I</td>
+                </tr>
+                <tr>
+                  <td>Evaluación y Control del Rendimiento</td>
+                  <td class="right" data-cred>4</td>
+                  <td class="right">64</td>
+                  <td>Biomecánica</td>
+                </tr>
+                <tr>
+                  <td>Taller de Deportes de Conjunto</td>
+                  <td class="right" data-cred>3</td>
+                  <td class="right">48</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card" data-total="t2">Total créditos: 0</div></div>
+          </div>
+        </details>
+
+        <div class="note">
+          <i class="fas fa-map-pin"></i> Personaliza los semestres 3–8 con tu malla oficial.
+        </div>
+
+        <div class="gallery" aria-label="Imágenes de la carrera">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Entrenamiento">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Actividades al aire libre">
+          <img src="https://images.unsplash.com/photo-1664575198263-269a022d6f14?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Clases universitarias">
+        </div>
+      </div>
+    </article>
+
+    <!-- PLAN: Otro (plantilla) -->
+    <article class="plan" data-plan="otro" hidden>
+      <div class="plan-header">
+        <div class="plan-head">
+          <h2 class="plan-title">Plantilla de Malla – Personaliza</h2>
+          <div class="meta">
+            <span class="chip">Estructura genérica</span>
+            <span class="chip">Agrega semestres y asignaturas</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <details open>
+          <summary>
+            <span>Semestre 1</span>
+            <span class="sum-right">
+              <span class="sum-credits" data-sum="p1">Créditos: 0</span>
+              <i class="caret fas fa-chevron-down"></i>
+            </span>
+          </summary>
+          <div class="content">
+            <table class="tbl" data-table="p1">
+              <thead>
+                <tr>
+                  <th>Asignatura</th>
+                  <th class="right">Créditos</th>
+                  <th class="right">Horas</th>
+                  <th>Prerrequisitos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nombre de Asignatura</td>
+                  <td class="right" data-cred>0</td>
+                  <td class="right">0</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total"><div class="card warn" data-total="p1">Edita para calcular créditos</div></div>
+          </div>
+        </details>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>© 2025 Universidad Central del Ecuador · Plantilla de mallas curriculares (demo)</span>
+</footer>
+
+<script>
+  // Selector de carrera: muestra/oculta planes
+  const selector = document.getElementById('selector-carrera');
+  const planes = document.querySelectorAll('.plan');
+
+  function mostrarPlan(value) {
+    planes.forEach(p => {
+      p.hidden = p.getAttribute('data-plan') !== value;
+    });
+    recalcularTotales();
+  }
+  
+  selector.addEventListener('change', e => mostrarPlan(e.target.value));
+
+  // Cálculo de créditos por semestre (lee celdas data-cred)
+  function recalcularTotales() {
+    document.querySelectorAll('table[data-table]').forEach(tbl => {
+      const id = tbl.getAttribute('data-table');
+      let suma = 0;
+      tbl.querySelectorAll('[data-cred]').forEach(td => {
+        const val = parseFloat(td.textContent.trim().replace(',', '.')) || 0;
+        suma += val;
+      });
+      const sumBadge = document.querySelector(`[data-sum="${id}"]`);
+      const totalCard = document.querySelector(`[data-total="${id}"]`);
+      if (sumBadge) sumBadge.textContent = `Créditos: ${suma}`;
+      if (totalCard) totalCard.textContent = `Total créditos: ${suma}`;
+    });
+  }
+
+  // Recalcular en carga y al editar (si el usuario edita contenido manualmente)
+  window.addEventListener('DOMContentLoaded', () => {
+    mostrarPlan(selector.value);
+    // Observa cambios en tablas para recalcular automáticamente
+    const obs = new MutationObserver(() => recalcularTotales());
+    document.querySelectorAll('table[data-table] tbody').forEach(tb => {
+      obs.observe(tb, { childList: true, subtree: true, characterData: true });
+    });
+  });
+</script>
+
+</body>
+</html>

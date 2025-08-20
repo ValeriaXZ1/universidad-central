@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facultad de Cultura Física - Universidad Central del Ecuador</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --light: #f9fafb;
+      --dark: #111827;
+      --text: #374151;
+      --text-light: #6b7280;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #f0f9ff, #e0f2fe);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    /* Header elegante */
+    header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1549063354-5bbf7a5b7e79?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 120px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(26, 86, 219, 0.8) 0%, rgba(245, 158, 11, 0.6) 100%);
+      z-index: 0;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    
+    header p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+    
+    .header-divider {
+      width: 100px;
+      height: 4px;
+      background: var(--accent);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+    
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+      }
+      40% {
+        transform: translateY(-20px) translateX(-50%);
+      }
+      60% {
+        transform: translateY(-10px) translateX(-50%);
+      }
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+      color: var(--dark);
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+    
+    /* Reseña elegante */
+    .reseña {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    
+    .reseña-content {
+      padding-right: 20px;
+    }
+    
+    .reseña h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+    
+    .reseña p {
+      font-size: 1.1rem;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    
+    .reseña-img {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      transition: var(--transition);
+    }
+    
+    .reseña-img:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .reseña-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .reseña-img:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Tarjetas elegantes */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    
+    .card p {
+      color: var(--text);
+      line-height: 1.7;
+    }
+    
+    /* Galería elegante */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    
+    .galeria-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+      height: 250px;
+    }
+    
+    .galeria-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .galeria-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .galeria-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .galeria-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      color: #fff;
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
+    .galeria-item:hover .galeria-overlay {
+      opacity: 1;
+    }
+    
+    /* Footer elegante */
+    footer {
+      background: linear-gradient(to right, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 60px 20px 30px;
+      margin-top: 80px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    
+    .footer-divider {
+      width: 100px;
+      height: 3px;
+      background: var(--accent);
+      margin: 0 auto 30px;
+      border-radius: 2px;
+    }
+    
+    .footer-info {
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background: var(--accent);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      header h1 {
+        font-size: 3rem;
+      }
+      
+      .reseña {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .reseña-content {
+        padding-right: 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 80px 20px;
+      }
+      
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      header p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+    
+    @media (max-width: 576px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .reseña h2 {
+        font-size: 1.6rem;
+      }
+      
+      .card {
+        padding: 30px 20px;
+      }
+      
+      .card h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Portada elegante -->
+  <header>
+    <div class="header-content">
+      <h1>Facultad de Cultura Física</h1>
+      <div class="header-divider"></div>
+      <p>Universidad Central del Ecuador</p>
+    </div>
+    <div class="scroll-down">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Reseña elegante -->
+    <section class="reseña">
+      <div class="reseña-content">
+        <h2>Reseña de la Facultad</h2>
+        <p>
+          La <b>Facultad de Cultura Física</b> de la Universidad Central del Ecuador es una unidad académica
+          dedicada a la formación de profesionales en las áreas de la Educación Física, el Deporte y la Recreación.
+          Con más de seis décadas de trayectoria, se ha consolidado como un referente nacional en el impulso de la
+          actividad física, el desarrollo deportivo y la investigación aplicada a la salud y el movimiento humano.
+        </p>
+        <p>
+          Su compromiso con la innovación, la excelencia académica y la proyección social la posicionan como una
+          facultad líder en el país y la región.
+        </p>
+      </div>
+      <div class="reseña-img">
+        <img src="https://www.une.edu.pe/Pedagogia/wp-content/uploads/2021/07/pedagogia.jpg" alt="Facultad de Cultura Física">
+      </div>
+    </section>
+
+   
+    <!-- Galería elegante -->
+    <h2 class="section-title">Galería</h2>
+    <div class="galeria">
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Estudiantes">
+        <div class="galeria-overlay">Estudiantes en actividad</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Instalaciones">
+        <div class="galeria-overlay">Instalaciones deportivas</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Entrenamiento">
+        <div class="galeria-overlay">Entrenamiento especializado</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Actividades">
+        <div class="galeria-overlay">Actividades al aire libre</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer elegante -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Facultad de Cultura Física</div>
+      <div class="footer-divider"></div>
+      <div class="footer-info">
+        <p>Universidad Central del Ecuador</p>
+        <p>Dirección: Av. Universitaria, Quito - Ecuador</p>
+        <p>Teléfono: +593 2 2222-222</p>
+        <p>Email: </p>
+      </div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Facultad de Cultura Física - Universidad Central del Ecuador. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Animación de scroll suave
+    document.querySelector('.scroll-down').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector('.container').scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+    
+    // Animación de elementos al hacer scroll
+    function checkScroll() {
+      const elements = document.querySelectorAll('.reseña, .card, .galeria-item');
+      
+      elements.forEach(element => {
+        const position = element.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+        
+        if(position < screenPosition) {
+          element.style.opacity = 1;
+          element.style.transform = 'translateY(0)';
+        }
+      });
+    }
+    
+    // Inicializar elementos con opacidad 0 para la animación
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.reseña, .card, .galeria-item');
+      
+      elements.forEach(element => {
+        element.style.opacity = 0;
+        element.style.transform = 'translateY(20px)';
+        element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      });
+      
+      window.addEventListener('scroll', checkScroll);
+      checkScroll(); // Comprobar al cargar la página
+    });
+  </script>
+</body>
+</html>

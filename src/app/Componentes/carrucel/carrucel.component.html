@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facultad de Cultura Física - Universidad Central del Ecuador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C6A769; /* Primary Accent Color */
+            --gold-light: #D4C19C; /* Lighter Gold */
+            --gold-gradient: linear-gradient(135deg, #C6A769, #E5C989);
+            --navy: #1A2B47; /* Primary Dark Color */
+            --navy-light: #2A3B57; /* Lighter Navy */
+            --navy-gradient: linear-gradient(135deg, #1A2B47, #2A3B57);
+            --cream: #F8F5F0; /* Light Background Color */
+            --white: #FFFFFF;
+            --gray: #5D6D83; /* General Text Color */
+            --gray-light: #E2E8F0; /* Light Gray for Borders/Separators */
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.7; /* Slightly increased for better readability */
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem; /* Adjusted padding for better mobile fit */
+        }
+
+        /* Global Headings & Sections */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.4rem; /* Slightly larger */
+            font-weight: 700;
+            margin-bottom: 4.5rem; /* Increased margin */
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 1.5rem; /* Adjusted padding */
+            line-height: 1.2;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px; /* Wider underline */
+            height: 5px; /* Thicker underline */
+            background: var(--gold-gradient);
+            border-radius: 3px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -15px; /* Moved down */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px; /* Larger dot */
+            height: 25px; /* Larger dot */
+            background: var(--gold);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 7px var(--cream), 0 0 15px rgba(198, 167, 105, 0.4); /* Enhanced shadow */
+        }
+
+        /* Header (New Addition) */
+        .site-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2rem;
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--gold-light);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        /* ===== Carrusel Elegante Mejorado ===== */
+        .carousel-section {
+            position: relative;
+            margin: 4rem auto 7rem; /* Adjusted margin */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 10px 30px rgba(26, 43, 71, 0.2); /* Stronger shadow */
+            max-width: 1100px;
+            transform: translateZ(0); /* For smoother animations */
+            border: 1px solid var(--gray-light); /* Subtle border */
+        }
+
+        .carousel {
+            position: relative;
+            height: 650px; /* Taller carousel */
+            border-radius: 20px;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.98); /* Less scale, smoother transition */
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out; /* Separate transitions for better control */
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 1;
+            display: flex; /* Flexbox for image/overlay alignment */
+            align-items: flex-end; /* Align overlay to bottom */
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center; /* Ensure image is centered */
+            transition: transform 15s ease-out; /* Slower, more subtle zoom */
+            transform: scale(1.05); /* Initial slight zoom */
+        }
+
+        .carousel-slide.active img {
+            transform: scale(1);
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 4rem 3rem 3rem; /* More padding */
+            background: linear-gradient(to top, rgba(26, 43, 71, 0.98) 0%, rgba(26, 43, 71, 0.8) 50%, transparent 100%); /* Stronger, smoother gradient */
+            color: var(--white);
+            z-index: 3;
+            transform: translateY(20px); /* Slightly more movement */
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out; /* Smoother overlay transition */
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            min-height: 50%; /* Ensure overlay covers enough area */
+        }
+
+        .carousel-slide.active .carousel-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .carousel-caption {
+            max-width: 700px; /* Wider caption */
+            transform: translateY(30px); /* More initial movement */
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); /* Bouncier transition */
+            opacity: 0;
+        }
+
+        .carousel-slide.active .carousel-caption {
+            transform: translateY(0);
+            opacity: 1;
+            transition-delay: 0.4s; /* Increased delay */
+        }
+
+        .carousel-caption h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem; /* Larger heading */
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+            line-height: 1.3;
+        }
+
+        .carousel-caption p {
+            font-size: 1.15rem; /* Slightly larger text */
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 65px; /* Larger controls */
+            height: 65px; /* Larger controls */
+            background: rgba(255, 255, 255, 0.15); /* Slightly less transparent */
+            backdrop-filter: blur(15px); /* Stronger blur */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Stronger border */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 4;
+            transition: var(--transition);
+            opacity: 0.9;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); /* Added shadow */
+        }
+
+        .carousel-control:hover {
+            background: rgba(255, 255, 255, 0.25); /* More visible on hover */
+            transform: translateY(-50%) scale(1.08); /* Slightly less aggressive scale */
+            opacity: 1;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-control.prev {
+            left: 30px; /* Moved slightly inward */
+        }
+
+        .carousel-control.next {
+            right: 30px; /* Moved slightly inward */
+        }
+
+        .carousel-control i {
+            color: var(--white);
+            font-size: 1.8rem; /* Larger icon */
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)); /* Stronger shadow */
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px; /* Moved up */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px; /* Slightly smaller gap */
+            z-index: 4;
+            padding: 8px 15px; /* Padding for the container */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-indicator {
+            width: 16px; /* Slightly larger */
+            height: 16px; /* Slightly larger */
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5); /* More visible when inactive */
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .carousel-indicator:hover {
+            background: rgba(255, 255, 255, 0.8); /* More prominent on hover */
+            transform: scale(1.25);
+        }
+
+        .carousel-indicator.active {
+            background: var(--gold);
+            width: 40px; /* Wider when active */
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(198, 167, 105, 0.6); /* Stronger shadow */
+            border-color: var(--gold);
+        }
+
+        /* ===== Misión y Visión Elegantes Mejoradas ===== */
+        .mission-vision {
+            margin: 7rem auto; /* Consistent margin */
+            position: relative;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Slightly adjusted min width */
+            gap: 3.5rem; /* Larger gap */
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 4rem; /* More padding */
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.1); /* Stronger shadow */
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray-light);
+            transform: translateY(0);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px; /* Thicker border */
+            height: 100%;
+            background: var(--gold-gradient);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-12px); /* Slightly more lift */
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15); /* Even stronger shadow on hover */
+        }
+
+        .card:hover::before {
+            width: 10px; /* Even thicker on hover */
+        }
+
+        .card-icon {
+            font-size: 3.8rem; /* Larger icon */
+            margin-bottom: 2.5rem; /* More margin */
+            display: inline-block;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+            filter: drop-shadow(0 7px 20px rgba(198, 167, 105, 0.4)); /* Stronger shadow */
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.18) rotate(7deg); /* More pronounced animation */
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem; /* Larger heading */
+            font-weight: 700;
+            margin-bottom: 2rem; /* More margin */
+            color: var(--navy);
+            position: relative;
+            padding-bottom: 1.2rem; /* More padding */
+        }
+
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px; /* Wider underline */
+            height: 4px; /* Thicker underline */
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .card:hover h2::after {
+            width: 90px; /* Wider on hover */
+        }
+
+        .card p {
+            font-size: 1.18rem; /* Slightly larger text */
+            line-height: 1.8; /* Better line height */
+            color: var(--gray);
+            margin-bottom: 2rem; /* More margin */
+        }
+
+        .card-footer {
+            margin-top: auto; /* Pushes to the bottom */
+            display: inline-flex;
+            align-items: center;
+            color: var(--gold);
+            font-weight: 600;
+            position: relative;
+            cursor: pointer;
+            text-decoration: none; /* Ensure it looks like a link if needed */
+            font-size: 1.1rem;
+        }
+
+        .card-footer::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px; /* Thicker underline */
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .card-footer:hover::before {
+            width: 100%;
+        }
+
+        .card-footer i {
+            margin-left: 1rem; /* More space */
+            transition: var(--transition);
+        }
+
+        .card-footer:hover i {
+            transform: translateX(10px); /* More pronounced arrow movement */
+        }
+
+        /* Decorative elements */
+        .decorative-element {
+            position: absolute;
+            z-index: 0; /* Changed to 0 so it's behind content but above particles */
+            opacity: 0.04; /* Slightly more visible */
+            font-size: 25rem; /* Larger */
+            color: var(--navy);
+            pointer-events: none;
+            user-select: none; /* Prevent text selection */
+        }
+
+        .deco-1 {
+            top: -120px;
+            right: -80px;
+            transform: rotate(20deg); /* Slightly more rotation */
+        }
+
+        .deco-2 {
+            bottom: -150px;
+            left: -90px;
+            transform: rotate(-15deg); /* Slightly more rotation */
+        }
+
+        /* Background particle effects (Remains largely the same, good as is) */
+        .particles {
+            position: fixed; /* Changed to fixed to cover entire viewport */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.08; /* Slightly more visible particles */
+            animation: float 20s infinite linear; /* Slower animation for subtlety */
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.08;
+            }
+            50% {
+                opacity: 0.04; /* Fade slightly during animation */
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0.08;
+            }
+        }
+
+
+        /* ===== Autoridades de la Facultad (Timeline) Mejoradas ===== */
+        .authorities {
+            margin: 7rem auto 10rem; /* Increased bottom margin */
+            position: relative;
+            z-index: 1; /* Ensure content is above particles */
+        }
+
+        .timeline {
+            max-width: 900px; /* Wider timeline */
+            margin: 0 auto;
+            border-left: 5px solid var(--gold); /* Thicker line */
+            padding-left: 3rem; /* More padding */
+            position: relative;
+        }
+
+        .timeline-item {
+            margin-bottom: 3.5rem; /* More spacing between items */
+            position: relative;
+            background: var(--white);
+            padding: 2rem 2.5rem; /* More internal padding */
+            border-radius: 12px; /* Rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Subtle shadow */
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px); /* Slight shift on hover */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px; /* Adjusted to align with thicker line */
+            top: 25px; /* Adjusted vertical position */
+            width: 22px; /* Larger dot */
+            height: 22px; /* Larger dot */
+            background: var(--white);
+            border: 4px solid var(--gold); /* Thicker border */
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(198, 167, 105, 0.6); /* Stronger glow */
+            z-index: 2; /* Ensure it's above the item */
+            transition: var(--transition);
+        }
+
+        .timeline-item.active::before {
+            background: var(--gold);
+            border-color: var(--gold-light);
+            box-shadow: 0 0 20px rgba(198, 167, 105, 0.8), 0 0 0 5px var(--cream); /* More prominent active state */
+        }
+
+        .timeline-item .year {
+            font-family: 'Playfair Display', serif; /* Use Playfair for years too */
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1.3rem; /* Larger year font */
+            display: block;
+            margin-bottom: 0.8rem; /* More spacing */
+            position: relative;
+            padding-left: 0; /* Remove default padding */
+        }
+
+        .timeline-item .year::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold-light);
+        }
+
+        .timeline-item p {
+            font-size: 1.15rem; /* Slightly larger text */
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .timeline-item p strong {
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+
+        /* Footer (New Addition) */
+        .site-footer {
+            background: var(--navy);
+            color: var(--gray-light);
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: auto; /* Pushes footer to the bottom */
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .site-footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .site-footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .site-footer a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .site-header .container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .main-nav ul {
+                gap: 1.5rem;
+            }
+
+            .carousel {
+                height: 500px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .card {
+                padding: 3rem;
+            }
+
+            .card h2 {
+                font-size: 2rem;
+            }
+
+            .card p {
+                font-size: 1.1rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -22px;
+                top: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel {
+                height: 450px;
+            }
+
+            .carousel-overlay {
+                padding: 3rem 2rem 2.5rem;
+            }
+
+            .carousel-caption h3 {
+                font-size: 2.2rem;
+            }
+
+            .carousel-caption p {
+                font-size: 1.05rem;
+            }
+
+            .carousel-control {
+                width: 55px;
+                height: 55px;
+            }
+
+            .carousel-control i {
+                font-size: 1.6rem;
+            }
+
+            .carousel-indicators {
+                bottom: 20px;
+                gap: 10px;
+                padding: 6px 12px;
+            }
+
+            .carousel-indicator {
+                width: 14px;
+                height: 14px;
+            }
+
+            .carousel-indicator.active {
+                width: 35px;
+            }
+
+            .section-title {
+                font-size: 2.6rem;
+                margin-bottom: 3.5rem;
+            }
+
+            .card {
+                padding: 2.5rem;
+            }
+
+            .card h2 {
+                font-size: 1.8rem;
+            }
+
+            .card p {
+                font-size: 1rem;
+            }
+
+            .card-icon {
+                font-size: 3rem;
+            }
+
+            .timeline {
+                max-width: 100%;
+                padding-left: 1.5rem;
+            }
+
+            .timeline-item::before {
+                left: -18px;
+                top: 18px;
+                width: 18px;
+                height: 18px;
+                border-width: 3px;
+            }
+
+            .timeline-item .year {
+                font-size: 1.1rem;
+            }
+
+            .timeline-item p {
+                font-size: 1rem;
+            }
+
+            .decorative-element {
+                font-size: 18rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel {
+                height: 380px;
+            }
+
+            .carousel-overlay {
+                padding: 2rem 1.5rem 2rem;
+            }
+
+            .carousel-caption h3 {
+                font-size: 1.8rem;
+            }
+
+            .carousel-caption p {
+                font-size: 0.9rem;
+            }
+
+            .carousel-control {
+                width: 45px;
+                height: 45px;
+                left: 15px;
+                right: 15px;
+            }
+
+            .carousel-control i {
+                font-size: 1.4rem;
+            }
+
+            .carousel-indicators {
+                bottom: 15px;
+                gap: 8px;
+            }
+
+            .carousel-indicator {
+                width: 12px;
+                height: 12px;
+            }
+
+            .carousel-indicator.active {
+                width: 30px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+
+            .section-title::after {
+                width: 90px;
+            }
+
+            .section-title::before {
+                width: 20px;
+                height: 20px;
+                bottom: -10px;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .card h2 {
+                font-size: 1.6rem;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+            }
+
+            .card-icon {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 1rem;
+            }
+
+            .timeline-item::before {
+                left: -14px;
+                top: 15px;
+                width: 15px;
+                height: 15px;
+            }
+
+            .timeline-item .year {
+                font-size: 1rem;
+            }
+
+            .timeline-item p {
+                font-size: 0.9rem;
+            }
+
+            .decorative-element {
+                font-size: 12rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+    <div class="container">
+        <section class="carousel-section" id="carousel-section">
+            <div class="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-slide active">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                            alt="Deportistas universitarios en cancha">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption">
+                                <h3>Excelencia Deportiva y Académica 🏆</h3>
+                                <p>Formando atletas y profesionales de alto rendimiento con valores éticos y principios sólidos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1549063354-5bbf7a5b7e79?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                            alt="Instalaciones deportivas modernas">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption">
+                                <h3>Instalaciones de Vanguardia 🏟️</h3>
+                                <p>Contamos con infraestructura deportiva y académica moderna para el desarrollo integral de nuestros estudiantes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                            alt="Estudiantes de educación física en práctica">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption">
+                                <h3>Formación Integral y Práctica 🤸‍♀️</h3>
+                                <p>Preparamos profesionales comprometidos con la cultura física, con un fuerte enfoque en la aplicación práctica y la investigación.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1664575198263-269a022d6f14?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                            alt="Clases universitarias interactivas">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption">
+                                <h3>Innovación Pedagógica 💡</h3>
+                                <p>Combinamos la rica tradición universitaria con enfoques pedagógicos modernos para una educación de calidad.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                            alt="Graduación universitaria emotiva">
+                        <div class="carousel-overlay">
+                            <div class="carousel-caption">
+                                <h3>Legado de Éxito 🎓</h3>
+                                <p>Más de seis décadas formando profesionales destacados que contribuyen al desarrollo del Ecuador.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-control prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="carousel-control next">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+
+                <div class="carousel-indicators">
+                    <div class="carousel-indicator active"></div>
+                    <div class="carousel-indicator"></div>
+                    <div class="carousel-indicator"></div>
+                    <div class="carousel-indicator"></div>
+                    <div class="carousel-indicator"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-vision" id="mission-vision-section">
+            <h1 class="section-title">Resumen Ejecutivo de la Facultad</h1>
+
+            <div class="cards-container">
+                <div class="card">
+                    <div>
+                        <div class="card-icon">🌟</div>
+                        <h2>Visión</h2>
+                        <p>La Facultad de Cultura Física aspira a ser una **unidad académica líder** a nivel nacional e internacional en la **formación de profesionales innovadores y altamente competentes** en las áreas de la Educación Física, el Deporte y la Recreación. Buscamos la excelencia académica a través de la investigación, la tecnología y el arte, con una fuerte **proyección social** y un compromiso irrestricto con el **Buen Vivir** en la sociedad ecuatoriana.</p>
+                    </div>
+                    <a href="#" class="card-footer">
+                        Descubre más <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <i class="fas fa-quote-right decorative-element deco-1"></i>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-icon">🎯</div>
+                        <h2>Misión</h2>
+                        <p>Nuestra misión es **formar profesionales de tercer y cuarto nivel** en Cultura Física, con un perfil científico, humanista y ético. Nos dedicamos a impulsar el desarrollo humano, educativo, psicomotor, deportivo, recreativo y cultural, a través de la **innovación, la inclusión y la investigación aplicada**. Nuestro objetivo es que nuestros egresados contribuyan eficazmente al progreso del país y se destaquen competitivamente en el ámbito global.</p>
+                    </div>
+                    <a href="#" class="card-footer">
+                        Conoce nuestros objetivos <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <i class="fas fa-star decorative-element deco-2"></i>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="authorities" id="authorities-section">
+        <h1 class="section-title">Autoridades Destacadas de la Facultad</h1>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="year">1950 – 1960</span>
+                <p><strong>Dr. Manuel Aguilar</strong> — Primer director de la naciente Facultad, sentando las bases de la educación física universitaria en Ecuador.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">1960 – 1980</span>
+                <p><strong>Lic. Julio Cueva</strong> — Visionario en la expansión de programas deportivos y recreativos a nivel nacional.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">1980 – 2000</span>
+                <p><strong>Mgs. Teresa Ramírez</strong> — Impulsora de la investigación en ciencias del deporte y la inclusión en la actividad física.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2000 – 2015</span>
+                <p><strong>PhD. Mario Zambrano</strong> — Lideró la modernización curricular y la internacionalización de la Facultad.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="year">2015 – 2022</span>
+                <p><strong>PhD. Carmen Villacís</strong> — Enfocada en la vinculación con la sociedad y el desarrollo comunitario a través del deporte.</p>
+            </div>
+            <div class="timeline-item active">
+                <span class="year">2025 – Actualidad</span>
+                <p><strong>PhD. Eduardo Arturo Aguirre Obando</strong> — Actual Decano, comprometido con la innovación educativa y el fomento de la excelencia atlética.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 Facultad de Cultura Física, Universidad Central del Ecuador.</p>
+            <p>Dirección: Av. Universitaria y Vicente Rocafuerte, Quito, Ecuador.</p>
+            <p>Todos los derechos reservados. <a href="#">Política de Privacidad</a> | <a href="#">Términos de Uso</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el funcionamiento del carrusel y partículas
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const prevBtn = document.querySelector('.carousel-control.prev');
+            const nextBtn = document.querySelector('.carousel-control.next');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Function to change slide
+            function goToSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                indicators[currentSlide].classList.remove('active');
+
+                currentSlide = (n + slides.length) % slides.length;
+
+                slides[currentSlide].classList.add('active');
+                indicators[currentSlide].classList.add('active');
+            }
+
+            // Function to advance to the next slide
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+
+            // Function to go back to the previous slide
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+
+            // Start autoplay
+            function startAutoplay() {
+                stopAutoplay(); // Clear any existing interval before starting a new one
+                slideInterval = setInterval(nextSlide, 7000); // Slightly longer interval (7 seconds)
+            }
+
+            // Stop autoplay
+            function stopAutoplay() {
+                clearInterval(slideInterval);
+            }
+
+            // Event listeners for controls
+            nextBtn.addEventListener('click', function () {
+                stopAutoplay();
+                nextSlide();
+                startAutoplay();
+            });
+
+            prevBtn.addEventListener('click', function () {
+                stopAutoplay();
+                prevSlide();
+                startAutoplay();
+            });
+
+            // Event listeners for indicators
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', function () {
+                    stopAutoplay();
+                    goToSlide(index);
+                    startAutoplay();
+                });
+            });
+
+            // Pause autoplay on mouse enter, resume on mouse leave
+            document.querySelector('.carousel').addEventListener('mouseenter', stopAutoplay);
+            document.querySelector('.carousel').addEventListener('mouseleave', startAutoplay);
+
+            // Start autoplay on page load
+            startAutoplay();
+
+            // Create decorative particles
+            createParticles();
+
+            // Function to create decorative particles
+            function createParticles() {
+                const particlesContainer = document.createElement('div');
+                particlesContainer.classList.add('particles');
+                document.body.appendChild(particlesContainer);
+
+                for (let i = 0; i < 30; i++) { // Increased particle count
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+
+                    // Random size
+                    const size = Math.random() * 12 + 6; // Larger particles
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+
+                    // Random position
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+
+                    // Random animation delay
+                    particle.style.animationDelay = `${Math.random() * 20}s`; // Longer random delay range
+
+                    // Random animation duration
+                    particle.style.animationDuration = `${Math.random() * 25 + 18}s`; // Longer animation duration
+
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                    // Update active class for navigation
+                    document.querySelectorAll('.main-nav a').forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Intersection Observer for active nav link on scroll
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.main-nav a');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Adjust as needed to activate link when section is 30% visible
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').includes(entry.target.id)) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                if (section.id) { // Only observe sections with an ID for navigation
+                    sectionObserver.observe(section);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
